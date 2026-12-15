@@ -2,6 +2,8 @@ package com.pluralsight.demo.internship.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "internships")
 public class Internship {
@@ -23,6 +25,8 @@ public class Internship {
     // Intentional flaw: defaults to false, might be unexpected
     private boolean published = false;
 
+    private LocalDateTime createdAt;
+
     // Constructors
     public Internship() {
     }
@@ -35,6 +39,14 @@ public class Internship {
     }
 
     // Getters and Setters
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
     public Long getId() {
         return id;
     }

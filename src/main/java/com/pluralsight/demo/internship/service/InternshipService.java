@@ -5,6 +5,7 @@ import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -38,6 +39,9 @@ public class InternshipService {
         if (autoPublish) {
             internship.setPublished(true);
         }
+        // Automatically set the creation date and time
+        internship.setCreatedAt(LocalDateTime.now());
+
         return internshipRepository.save(internship);
     }
 

@@ -21,13 +21,30 @@ public class CandidateController {
 
     @GetMapping
     public ResponseEntity<List<Candidate>> getAllCandidates(
-            @RequestParam(required = false) String fieldOfStudy) {
-        List<Candidate> candidates;
+            @RequestParam(required = false) String fieldOfStudy,
+            @RequestParam(required = false) String name) {
+
+        String searchType;
+
         if (fieldOfStudy != null) {
-            candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+            searchType = "fieldOfStudy";
+        } else if (name != null) {
+            searchType = "name";
         } else {
-            candidates = candidateService.getAllCandidates();
+            searchType = "all";
         }
+
+        List<Candidate> candidates = switch (searchType) {
+            case "fieldOfStudy" ->
+                    candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+
+            case "name" ->
+                    candidateService.getCandidatesByName(name);
+
+            default ->
+                    candidateService.getAllCandidates();
+        };
+
         return ResponseEntity.ok(candidates);
     }
     @GetMapping("/{id}")

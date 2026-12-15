@@ -34,6 +34,13 @@ public class InternshipService {
                 .orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
     }
 
+    public List<Internship> searchByCompany(String company) {
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getCompany().contains(company))
+                .filter(Internship::isPublished)
+                .collect(Collectors.toList());
+    }
+
     public Internship createInternship(Internship internship) {
         // Apply auto-publish config
         if (autoPublish) {

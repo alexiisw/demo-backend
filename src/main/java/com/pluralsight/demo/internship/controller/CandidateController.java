@@ -28,20 +28,38 @@ public class CandidateController {
     }
     // Get candidates by field of study
     @GetMapping("/search/fieldOfStudy")
-    public ResponseEntity<List<Candidate>> getCandidatesByFieldOfStudy(@RequestParam String fieldOfStudy) {
-        List<Candidate> candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+    public ResponseEntity<List<Candidate>> getCandidatesByFieldOfStudy(@RequestParam(required = false) String fieldOfStudy) {
+        List<Candidate> candidates;
+
+        if (fieldOfStudy != null) {
+            candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
         return ResponseEntity.ok(candidates);
     }
     // Get candidates by name
     @GetMapping("/search/name")
-    public ResponseEntity<List<Candidate>> searchByName(@RequestParam String name) {
-        List<Candidate> candidates = candidateService.searchByName(name);
+    public ResponseEntity<List<Candidate>> searchByName(@RequestParam(required = false) String name) {
+        List<Candidate> candidates;
+
+        if (name != null) {
+            candidates = candidateService.searchByName(name);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
         return ResponseEntity.ok(candidates);
     }
     // Get candidates by email
     @GetMapping("/search/email")
-    public ResponseEntity<List<Candidate>> searchByEmail(@RequestParam String email) {
-        List<Candidate> candidates = candidateService.searchByName(email);
+    public ResponseEntity<List<Candidate>> searchByEmail(@RequestParam(required = false) String email) {
+        List<Candidate> candidates;
+
+        if (email != null) {
+            candidates = candidateService.searchByEmail(email);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
         return ResponseEntity.ok(candidates);
     }
     // Get candidates by ID

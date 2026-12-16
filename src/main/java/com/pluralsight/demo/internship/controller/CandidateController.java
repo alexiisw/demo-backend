@@ -1,6 +1,7 @@
 package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
+import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.CandidateService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
@@ -19,39 +20,37 @@ public class CandidateController {
         this.candidateService = candidateService;
     }
 
+    // Get all candidates
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates(
-            @RequestParam(required = false) String fieldOfStudy,
-            @RequestParam(required = false) String name) {
-
-        String searchType;
-
-        if (fieldOfStudy != null) {
-            searchType = "fieldOfStudy";
-        } else if (name != null) {
-            searchType = "name";
-        } else {
-            searchType = "all";
-        }
-
-        List<Candidate> candidates = switch (searchType) {
-            case "fieldOfStudy" ->
-                    candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
-
-            case "name" ->
-                    candidateService.getCandidatesByName(name);
-
-            default ->
-                    candidateService.getAllCandidates();
-        };
-
+    public ResponseEntity<List<Candidate>> getAllCandidates() {
+        List<Candidate> candidates = candidateService.getAllCandidates();
         return ResponseEntity.ok(candidates);
     }
+    // Get candidates by field of study
+    @GetMapping("/search/fieldOfStudy")
+    public ResponseEntity<List<Candidate>> getCandidatesByFieldOfStudy(@RequestParam String fieldOfStudy) {
+        List<Candidate> candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        return ResponseEntity.ok(candidates);
+    }
+    // Get candidates by name
+    @GetMapping("/search/name")
+    public ResponseEntity<List<Candidate>> searchByName(@RequestParam String name) {
+        List<Candidate> candidates = candidateService.searchByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+    // Get candidates by email
+    @GetMapping("/search/email")
+    public ResponseEntity<List<Candidate>> searchByEmail(@RequestParam String email) {
+        List<Candidate> candidates = candidateService.searchByName(email);
+        return ResponseEntity.ok(candidates);
+    }
+    // Get candidates by ID
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
         Candidate candidate = candidateService.getCandidateById(id);
         return ResponseEntity.ok(candidate);
     }
+
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {

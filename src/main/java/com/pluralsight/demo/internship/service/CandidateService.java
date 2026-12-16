@@ -1,7 +1,6 @@
 package com.pluralsight.demo.internship.service;
 
 import com.pluralsight.demo.internship.model.Candidate;
-import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -25,6 +24,9 @@ public class CandidateService {
 
     public List<Candidate> getAllCandidates() {
         return candidateRepository.findAll();
+//            .stream()
+//            .filter(Candidate::isVisible)
+//            .toList();
     }
 
     public Candidate getCandidateById(Long id) {

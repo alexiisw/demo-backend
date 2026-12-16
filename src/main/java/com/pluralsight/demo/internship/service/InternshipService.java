@@ -23,9 +23,12 @@ public class InternshipService {
 
     public List<Internship> getAllInternships() {
         // Intentional flaw: filters out unpublished, might not be what we want
-        return internshipRepository.findAll().stream()
-                .filter(i -> i.isPublished())
-                .collect(Collectors.toList());
+        return internshipRepository.findAll();
+
+        // add if only want to show only published internships; filters out unpublished internships
+//                return internshipRepository.findAll().stream();
+//                .filter(i -> i.isPublished())
+//                .collect(Collectors.toList());
     }
 
     public Internship getInternshipById(Long id) {

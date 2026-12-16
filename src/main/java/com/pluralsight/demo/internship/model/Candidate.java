@@ -18,6 +18,10 @@ public class Candidate {
     
     private String fieldOfStudy;
 
+    private LocalDateTime registeredAt;
+
+    private  boolean visible;
+
     // Constructors
     public Candidate() {
     }
@@ -29,6 +33,22 @@ public class Candidate {
     }
 
     // Getters and Setters
+    public LocalDateTime getRegisteredAt() {
+        return registeredAt;
+    }
+
+    public void setRegisteredAt(LocalDateTime registeredAt) {
+        this.registeredAt = registeredAt;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
     public Long getId() {
         return id;
     }

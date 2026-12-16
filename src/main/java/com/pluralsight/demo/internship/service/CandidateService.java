@@ -3,13 +3,19 @@ package com.pluralsight.demo.internship.service;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 public class CandidateService {
+
+    @Value("${candidates.visible-by-default}")
+
+    private boolean visibleByDefault;
 
     private final CandidateRepository candidateRepository;
 
@@ -32,11 +38,13 @@ public class CandidateService {
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
                 .collect(Collectors.toList());
     }
+
     public List<Candidate> searchByName(String name) {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
+
     public List<Candidate> searchByEmail(String email) {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getEmail().toLowerCase().contains(email.toLowerCase()))
@@ -44,6 +52,8 @@ public class CandidateService {
     }
 
     public Candidate createCandidate(Candidate candidate) {
+        candidate.setRegisteredAt(LocalDateTime.now());
+        candidate.setVisible(visibleByDefault);
         return candidateRepository.save(candidate);
     }
 

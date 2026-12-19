@@ -23,7 +23,7 @@ class CandidateRepositoryTest {
     private TestEntityManager entityManager;
 
     @Test
-    void save_shouldPersistCandidate() {
+    void save_shouldSaveCandidate() {
         // ARRANGE
         Candidate candidate = new Candidate("Megan Clark", "megan@email.com",
                 "Computer Science");
@@ -126,5 +126,4 @@ class CandidateRepositoryTest {
         Optional<Candidate> found = candidateRepository.findById(id);
         assertFalse(found.isPresent());  // Deleted!
     }
-
 }
